@@ -1,0 +1,35 @@
+replicaCount: 1
+
+image:
+  repository: seachieee/nerdience-flask-app
+  tag: "v1"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+ingress:
+  enabled: true
+  className: traefik
+  host: flask.local
+
+config:
+  appMessage: "Welcome from Helm ConfigMap!"
+
+secret:
+  # Placeholder only — override via --set or GitHub Secrets in CI/CD
+  apiKey: "REPLACE_ME_IN_CI"
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+probes:
+  path: /health
+  initialDelaySeconds: 5
+  periodSeconds: 10
